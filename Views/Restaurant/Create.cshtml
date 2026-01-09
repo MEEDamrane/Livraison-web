@@ -1,0 +1,107 @@
+﻿@model glovo_AM.Models.Restaurant.Restaurant
+
+<style>
+    h2 {
+        color: #134074;
+        margin-bottom: 30px;
+    }
+
+    form {
+        background-color: #fff8e1; /* fond clair */
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: auto;
+    }
+
+    label {
+        font-weight: 600;
+        color: #134074;
+    }
+
+    .form-control {
+        border: 2px solid #ffd60a;
+        border-radius: 5px;
+    }
+
+        .form-control:focus {
+            border-color: #ffb703;
+            box-shadow: 0 0 5px #ffb70366;
+        }
+
+    .btn-success {
+        background-color: #ffb703;
+        border-color: #ffb703;
+        color: #134074;
+        font-weight: 600;
+    }
+
+        .btn-success:hover {
+            background-color: #ffd60a;
+            border-color: #ffd60a;
+            color: #134074;
+        }
+
+    .btn-secondary {
+        background-color: #134074;
+        border-color: #134074;
+        color: #fff;
+        font-weight: 500;
+    }
+
+        .btn-secondary:hover {
+            background-color: #0f3057;
+            border-color: #0f3057;
+        }
+
+    .text-danger {
+        font-weight: 500;
+    }
+</style>
+
+<h2>Ajouter un restaurant</h2>
+
+<form asp-controller="Restaurant" asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Nom"></label>
+        <input asp-for="Nom" class="form-control" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Ville"></label>
+        <input asp-for="Ville" class="form-control" />
+        <span asp-validation-for="Ville" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Adresse"></label>
+        <input asp-for="Adresse" class="form-control" />
+        <span asp-validation-for="Adresse" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Telephone"></label>
+        <input asp-for="Telephone" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Créer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

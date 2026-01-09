@@ -1,0 +1,83 @@
+﻿@using glovo_AM.Models.Commande
+@model IEnumerable<glovo_AM.Models.Commande.Commande>
+@{
+    ViewData["Title"] = "Commandes";
+    ViewData["ActivePage"] = "Commandes";
+}
+
+<h1>Commandes</h1>
+<a asp-action="Create" class="btn btn-new-commande mb-4">
+    <i class="bi bi-plus-circle me-2"></i> Nouvelle commande
+</a>
+
+<style>
+    /* Bouton Nouvelle commande personnalisé */
+    .btn-new-commande {
+        background: linear-gradient(135deg, #ffb703, #ffd60a); /* gradient jaune */
+        color: #134074;
+        font-weight: 600;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 50px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-new-commande:hover {
+            background: linear-gradient(135deg, #ffd60a, #ffb703);
+            color: #134074;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+
+        /* Icone animation */
+        .btn-new-commande i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-new-commande:hover i {
+            transform: rotate(15deg);
+        }
+</style>
+
+
+<div class="card-table table-responsive">
+    <table class="table table-bordered table-striped mb-0">
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Restaurant</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Détails</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.NomClient</td>
+                    <td>@c.Restaurant?.Nom</td>
+                    <td>@c.DateCommande.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <span class="badge @(c.Statut == StatutCommande.EnCours ? "bg-warning" :
+                                                                           c.Statut == StatutCommande.Livre ? "bg-success" : "bg-danger")">
+                        @c.Statut
+                    </span>
+                </td>
+                <td>@c.Details</td>
+                <td class="d-flex gap-2">
+                    <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-primary btn-sm">Détails</a>
+                    <a asp-action="Assigner" asp-route-id="@c.Id" class="btn btn-info btn-sm">Assigner</a>
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-warning btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+                        }
+        </tbody>
+    </table>
+</div>

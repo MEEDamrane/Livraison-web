@@ -1,0 +1,86 @@
+﻿@model glovo_AM.Models.Commande.Commande
+
+@{
+    ViewData["Title"] = "Détails de la commande";
+    ViewData["ActivePage"] = "Commandes";
+}
+
+<h1>Détails de la commande #@Model.Id</h1>
+
+<div class="card p-4 mb-4" style="background-color: #fff8e1; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+    <dl class="row">
+        <dt class="col-sm-3">Client</dt>
+        <dd class="col-sm-9">@Model.NomClient</dd>
+
+        <dt class="col-sm-3">Restaurant</dt>
+        <dd class="col-sm-9">@Model.Restaurant?.Nom ?? "Non défini"</dd>
+
+        <dt class="col-sm-3">Date de la commande</dt>
+        <dd class="col-sm-9">@Model.DateCommande.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        <dt class="col-sm-3">Statut</dt>
+        <dd class="col-sm-9">
+            <span class="badge @(Model.Statut switch
+                  {
+                      glovo_AM.Models.Commande.StatutCommande.EnCours => "bg-warning",
+                      glovo_AM.Models.Commande.StatutCommande.Livre => "bg-success",
+                      _ => "bg-danger"
+                  })">
+                @Model.Statut
+            </span>
+        </dd>
+
+        <dt class="col-sm-3">Livreur</dt>
+        <dd class="col-sm-9">@Model.Livreur?.Nom @Model.Livreur?.Prenom ?? "Non assigné"</dd>
+
+        <dt class="col-sm-3">Détails</dt>
+        <dd class="col-sm-9">@Model.Details</dd>
+    </dl>
+
+    <div class="mt-4 d-flex gap-2">
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+        <a asp-action="Assigner" asp-route-id="@Model.Id" class="btn btn-info">Assigner un livreur</a>
+    </div>
+</div>
+
+<style>
+    .badge {
+        padding: 0.5em 1em;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+
+    .btn-secondary {
+        background-color: #134074;
+        border-color: #134074;
+        color: #fff;
+        font-weight: 500;
+    }
+
+        .btn-secondary:hover {
+            background-color: #0f3057;
+            border-color: #0f3057;
+        }
+
+    .btn-info {
+        background-color: #ffd60a;
+        border-color: #ffd60a;
+        color: #134074;
+        font-weight: 600;
+    }
+
+        .btn-info:hover {
+            background-color: #ffb703;
+            border-color: #ffb703;
+            color: #134074;
+        }
+
+    dt {
+        font-weight: 600;
+        color: #134074;
+    }
+
+    dd {
+        color: #333;
+    }
+</style>

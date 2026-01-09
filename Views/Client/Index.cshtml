@@ -1,0 +1,220 @@
+﻿@model IEnumerable<glovo_AM.Models.Restaurant.Restaurant>
+
+@{
+    ViewData["Title"] = "Restaurants";
+}
+
+<style>
+    :root {
+        --primary: #ffb703;
+        --secondary: #ffd60a;
+        --radius: 20px;
+        --shadow: 0 15px 30px rgba(0,0,0,.15);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background-color: #f8f8f8;
+        color: #191919;
+    }
+
+    /* HERO */
+    .hero {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        padding: 70px 20px;
+        text-align: center;
+        color: #191919;
+        border-radius: 0 0 30px 30px;
+        margin-bottom: 40px;
+    }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+    .search-box {
+        max-width: 650px;
+        margin: auto;
+        background: white;
+        border-radius: 50px;
+        display: flex;
+        padding: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            padding: 15px 20px;
+            border-radius: 50px;
+        }
+
+        .search-box button {
+            background: var(--primary);
+            color: black;
+            border: none;
+            padding: 0 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .3s;
+        }
+
+            .search-box button:hover {
+                background: var(--secondary);
+            }
+
+    /* GRID RESTAURANTS */
+    .container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .restaurants {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform .25s ease, box-shadow .25s ease;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+    }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.2);
+        }
+
+    .card-img {
+        height: 160px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: black;
+    }
+
+    .card-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+        .card-body h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .card-body p {
+            font-size: .9rem;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+    .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: .85rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .badge {
+        background: #fffae5;
+        color: #ff9900;
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-size: .8rem;
+        font-weight: 600;
+    }
+
+    .btn {
+        display: block;
+        margin-top: auto;
+        text-align: center;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: black;
+        padding: 12px;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .3s;
+    }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ffd60a, #ffb703);
+        }
+
+    .empty {
+        text-align: center;
+        padding: 80px;
+        color: #999;
+    }
+</style>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Discover restaurants near you</h1>
+    <div class="search-box">
+        <input type="text" placeholder="Enter your delivery address">
+        <button>Search</button>
+    </div>
+</div>
+
+<!-- RESTAURANTS -->
+<div class="container">
+    @if (!Model.Any())
+    {
+        <div class="empty">
+            <h3>No restaurants available</h3>
+            <p>Please check back later</p>
+        </div>
+    }
+    else
+    {
+        <div class="restaurants">
+            @foreach (var r in Model)
+            {
+                <div class="card">
+                    <div class="card-img">
+                        @r.Nom
+                    </div>
+
+                    <div class="card-body">
+                        <h3>@r.Nom</h3>
+                        <p>@(r.Description ?? "Popular dishes · Fast delivery")</p>
+
+                        <div class="meta">
+                            <span class="badge">⏱ 25–35 min</span>
+                            <span class="badge">⭐ 4.6</span>
+                        </div>
+
+                        <a asp-controller="Restaurant"
+                           asp-action="Details"
+                           asp-route-id="@r.Id"
+                           class="btn">
+                            View Menu
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

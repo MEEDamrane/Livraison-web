@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Tableau de Bord Admin";
+}
+
+<h1>Tableau de Bord Administrateur</h1>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Restaurants</div>
+            <div class="card-body">
+                <h5 class="card-title">@ViewBag.TotalRestaurants</h5>
+                <p class="card-text">Total des restaurants inscrits</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Commandes</div>
+            <div class="card-body">
+                <h5 class="card-title">@ViewBag.TotalCommandes</h5>
+                <p class="card-text">Total des commandes passées</p>
+                <small>En cours: @ViewBag.CommandesEnCours | Livrées: @ViewBag.CommandesLivrees | Annulées: @ViewBag.CommandesAnnulees</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Livreurs</div>
+            <div class="card-body">
+                <h5 class="card-title">@ViewBag.TotalLivreurs</h5>
+                <p class="card-text">Total des livreurs</p>
+                <small>Disponibles: @ViewBag.LivreursDisponibles</small>
+            </div>
+        </div>
+    </div>
+</div>

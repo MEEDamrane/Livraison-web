@@ -1,0 +1,159 @@
+﻿@model glovo_AM.Models.Commande.Commande
+@{
+    ViewData["Title"] = "Assigner un livreur";
+}
+<style>
+    /* Sidebar */
+    .sidebar {
+        background-color: #ffb703;
+        min-width: 220px;
+        height: 100vh;
+        color: #134074;
+    }
+
+        .sidebar h3 {
+            color: #134074;
+        }
+
+        .sidebar .nav-link {
+            color: #134074;
+            font-weight: 500;
+        }
+
+            .sidebar .nav-link.active {
+                background-color: #ffd60a;
+                border-radius: 5px;
+                color: #134074;
+            }
+
+    /* Main content */
+    .flex-fill {
+        background-color: #fff8e1;
+        min-height: 100vh;
+    }
+
+    h1, h2 {
+        color: #134074;
+    }
+
+    .card {
+        border-radius: 10px;
+        border: none;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        background-color: #fff;
+        padding: 30px;
+        margin-bottom: 20px;
+    }
+
+    label, .form-label, strong {
+        color: #134074;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border: 2px solid #ffd60a;
+        border-radius: 5px;
+    }
+
+        .form-control:focus {
+            border-color: #ffb703;
+            box-shadow: 0 0 5px #ffb70366;
+        }
+
+    .form-check-input:checked {
+        background-color: #ffb703;
+        border-color: #ffb703;
+    }
+
+    .btn-success {
+        background-color: #ffb703;
+        border-color: #ffb703;
+        color: #134074;
+        font-weight: 600;
+    }
+
+        .btn-success:hover {
+            background-color: #ffd60a;
+            border-color: #ffd60a;
+            color: #134074;
+        }
+
+    .btn-info {
+        background-color: #ffd60a;
+        border-color: #ffd60a;
+        color: #134074;
+        font-weight: 600;
+    }
+
+        .btn-info:hover {
+            background-color: #ffb703;
+            border-color: #ffb703;
+            color: #134074;
+        }
+
+    .btn-primary {
+        background-color: #ffb703;
+        border-color: #ffb703;
+        color: #134074;
+        font-weight: 600;
+    }
+
+        .btn-primary:hover {
+            background-color: #ffd60a;
+            border-color: #ffd60a;
+            color: #134074;
+        }
+
+    .btn-secondary {
+        background-color: #134074;
+        border-color: #134074;
+        color: #fff;
+        font-weight: 500;
+    }
+
+        .btn-secondary:hover {
+            background-color: #0f3057;
+            border-color: #0f3057;
+        }
+
+    .table th {
+        background-color: #ffd60a;
+        color: #134074;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .text-danger {
+        font-weight: 500;
+    }
+</style>
+
+<div class="d-flex">
+ 
+
+    <div class="flex-fill p-4">
+        <h1 class="mb-4" style="color:#134074">Assigner un livreur à la commande #@Model.Id</h1>
+
+        <div class="card shadow-sm p-4">
+            <form asp-action="Assigner" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label class="form-label">Choisir un livreur disponible :</label>
+                    <select name="LivreurId" class="form-select">
+                        <option value="">-- Sélectionner --</option>
+                        @foreach (var l in (List<glovo_AM.Models.Users.Livreur>)ViewData["Livreurs"])
+                        {
+                            <option value="@l.Id">@l.Nom @l.Prenom (@l.Ville)</option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success"><i class="bi bi-truck"></i> Assigner</button>
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>

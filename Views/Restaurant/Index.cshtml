@@ -1,0 +1,137 @@
+﻿@model IEnumerable<glovo_AM.Models.Restaurant.Restaurant>
+@{
+    ViewData["Title"] = "Restaurants";
+}
+
+<style>
+    /* Sidebar */
+    .sidebar {
+        background-color: #ffb703;
+        min-width: 220px;
+        height: 100vh;
+        color: #134074;
+    }
+
+        .sidebar h3 {
+            color: #134074;
+        }
+
+        .sidebar .nav-link {
+            color: #134074;
+            font-weight: 500;
+        }
+
+            .sidebar .nav-link.active {
+                background-color: #ffd60a;
+                border-radius: 5px;
+                color: #134074;
+            }
+
+    /* Main content */
+    .flex-fill {
+        background-color: #fff8e1;
+        min-height: 100vh;
+    }
+
+    h1 {
+        color: #134074;
+    }
+
+    .btn-success {
+        background-color: #ffb703;
+        border-color: #ffb703;
+        color: #134074;
+    }
+
+        .btn-success:hover {
+            background-color: #ffd60a;
+            border-color: #ffd60a;
+            color: #134074;
+        }
+
+    .btn-warning {
+        background-color: #ffd60a;
+        border-color: #ffd60a;
+        color: #134074;
+    }
+
+        .btn-warning:hover {
+            background-color: #ffb703;
+            border-color: #ffb703;
+            color: #134074;
+        }
+
+    .btn-danger {
+        background-color: #d90429;
+        border-color: #d90429;
+        color: #fff;
+    }
+
+    .card {
+        border-radius: 10px;
+        border: none;
+    }
+
+    .table th {
+        background-color: #ffd60a;
+        color: #134074;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+</style>
+
+<div class="d-flex">
+
+    @* <!-- Sidebar -->
+    <div class="sidebar p-4">
+        <h3 class="text-center mb-4">Glovo Admin</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-3">
+                <a class="nav-link active" href="/Restaurant/Index"><i class="bi bi-shop"></i> Restaurants</a>
+            </li>
+            <li class="nav-item mb-3">
+                <a class="nav-link" href="/Commande/Index"><i class="bi bi-basket"></i> Commandes</a>
+            </li>
+            <li class="nav-item mb-3">
+                <a class="nav-link" href="/Livreur/Index"><i class="bi bi-truck"></i> Livreurs</a>
+            </li>
+        </ul>
+    </div> *@
+
+    <!-- Main content -->
+    <div class="flex-fill p-4">
+        <h1 class="mb-4">Restaurants</h1>
+
+        <a asp-action="Create" class="btn btn-success mb-3"><i class="bi bi-plus-circle"></i> Ajouter un restaurant</a>
+
+        <div class="card shadow-sm p-3">
+            <table class="table table-bordered table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Ville</th>
+                        <th>Adresse</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@r.Nom</td>
+                            <td>@r.Ville</td>
+                            <td>@r.Adresse</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-primary btn-sm">Détails</a>
+                                <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-warning btn-sm">Modifier</a>
+                                <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-danger btn-sm">Supprimer</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

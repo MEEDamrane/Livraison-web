@@ -1,0 +1,192 @@
+﻿@model glovo_AM.Models.Restaurant.Restaurant
+@{
+    ViewData["Title"] = "Détails du restaurant";
+}
+
+<style>
+    /* ---------------- Sidebar ---------------- */
+    .sidebar {
+        background-color: #ffb703;
+        min-width: 220px;
+        height: 100vh;
+        color: #134074;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .sidebar h3 {
+            color: #134074;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar .nav-link {
+            color: #134074;
+            font-weight: 500;
+            padding: 10px 15px;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+            .sidebar .nav-link.active {
+                background-color: #ffd60a;
+                color: #134074;
+            }
+
+            .sidebar .nav-link i {
+                margin-right: 8px;
+            }
+
+    /* ---------------- Main content ---------------- */
+    .flex-fill {
+        background-color: #fff8e1;
+        min-height: 100vh;
+        padding: 2rem;
+    }
+
+    h1 {
+        color: #134074;
+        margin-bottom: 1.5rem;
+    }
+
+    /* ---------------- Restaurant Card ---------------- */
+    .restaurant-card {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        background-color: #fff;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+        .restaurant-card p strong {
+            color: #134074;
+        }
+
+    /* ---------------- Menu Cards ---------------- */
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 1rem;
+    }
+
+    .menu-card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 1rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .menu-card h4 {
+            margin-bottom: 0.5rem;
+            color: #134074;
+        }
+
+        .menu-card .badge-price {
+            background-color: #ffd60a;
+            color: #134074;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            float: right;
+        }
+
+    /* ---------------- Buttons ---------------- */
+    .btn-secondary {
+        background-color: #134074;
+        border-color: #134074;
+        color: #fff;
+        font-weight: 500;
+        border-radius: 8px;
+        padding: 10px 20px;
+        margin-top: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .btn-secondary:hover {
+            background-color: #0f3057;
+            border-color: #0f3057;
+        }
+
+    .btn-add {
+        background-color: #ffb703;
+        color: #134074;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 10px 20px;
+        margin-top: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        text-decoration: none;
+        transition: background 0.3s;
+    }
+
+        .btn-add:hover {
+            background-color: #ffd60a;
+        }
+</style>
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    @* <div class="sidebar p-4">
+        <h3>Glovo Admin</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link active" href="/Restaurant/Index"><i class="bi bi-shop"></i> Restaurants</a></li>
+            <li class="nav-item"><a class="nav-link" href="/Commande/Index"><i class="bi bi-basket"></i> Commandes</a></li>
+            <li class="nav-item"><a class="nav-link" href="/Livreur/Index"><i class="bi bi-truck"></i> Livreurs</a></li>
+        </ul>
+    </div> *@
+
+    <!-- Main content -->
+    <div class="flex-fill">
+        <!-- Restaurant Details -->
+        <div class="restaurant-card">
+            <h1>@Model.Nom</h1>
+            <p><strong>Adresse :</strong> @(Model.Adresse ?? "Non renseignée")</p>
+            <p><strong>Ville :</strong> @(Model.Ville ?? "Non renseignée")</p>
+            <p><strong>Téléphone :</strong> @(Model.Telephone ?? "Non renseigné")</p>
+            <p><strong>Description :</strong> @(Model.Description ?? "Pas de description")</p>
+
+            <a asp-controller="Restaurant" asp-action="Index" class="btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Retour
+            </a>
+
+            <a asp-controller="Plat" asp-action="Create" asp-route-restaurantId="@Model.Id" class="btn-add">
+                <i class="bi bi-plus-circle"></i> Ajouter un plat
+            </a>
+        </div>
+
+        <!-- Menu -->
+        <h2>Menu</h2>
+        @if (Model.Plats != null && Model.Plats.Any())
+        {
+            <div class="menu-grid">
+                @foreach (var plat in Model.Plats)
+                {
+                    <div class="menu-card">
+                        <h4>@plat.Nom</h4>
+                        <span class="badge-price">@plat.Prix €</span>
+                        <p>@(plat.Description ?? "Pas de description")</p>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Menu non disponible pour ce restaurant.</p>
+        }
+    </div>
+</div>
